@@ -1176,14 +1176,21 @@
 
         // Barra fixa de compra (aparece quando o botão do topo sai da tela)
         (function () {
-            var barra = document.getElementById('stickyCta');
-            var botaoTopo = document.querySelector('.hero-cta');
-            if (!barra || !botaoTopo) return;
-            function atualizar() {
-                barra.classList.toggle('visivel', botaoTopo.getBoundingClientRect().bottom < 0);
+            function iniciarBarra() {
+                var barra = document.getElementById('stickyCta');
+                var botaoTopo = document.querySelector('.hero-cta');
+                if (!barra || !botaoTopo) return;
+                function atualizar() {
+                    barra.classList.toggle('visivel', botaoTopo.getBoundingClientRect().bottom < 0);
+                }
+                window.addEventListener('scroll', atualizar, { passive: true });
+                atualizar();
             }
-            window.addEventListener('scroll', atualizar, { passive: true });
-            atualizar();
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', iniciarBarra);
+            } else {
+                iniciarBarra();
+            }
         })();
 
         // Rolagem suave só para âncoras reais (o botão de compra usa href="#")
